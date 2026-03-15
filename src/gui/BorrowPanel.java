@@ -1,7 +1,9 @@
 package gui;
 
+import controller.BorrowController;
 import controller.LibraryManager;
-import model.*;
+import model.UserAccount;
+import model.LibraryItem;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -460,7 +462,7 @@ public class BorrowPanel extends JPanel {
             
             // Calculate late fee if applicable
             double lateFee = 0;
-            for (BorrowingRecord record : user.getBorrowingHistory()) {
+            for (BorrowController record : user.getBorrowingHistory()) {
                 if (record.getItem().equals(item) && record.getReturnDate() == null) {
                     lateFee = record.getLateFee();
                     break;
@@ -523,7 +525,7 @@ public class BorrowPanel extends JPanel {
             int returnedCount = 0;
             double totalFees = 0;
             
-            for (BorrowingRecord record : user.getBorrowingHistory()) {
+            for (BorrowController record : user.getBorrowingHistory()) {
                 history.append("Item: ").append(record.getItem().getTitle()).append("\n");
                 history.append("Type: ").append(record.getItem().getItemType()).append("\n");
                 history.append("Borrowed: ").append(record.getBorrowDate()).append("\n");
@@ -689,7 +691,7 @@ public class BorrowPanel extends JPanel {
     private int countOverdueItems() {
         int count = 0;
         for (UserAccount user : libraryManager.getDatabase().getAllUsers()) {
-            for (BorrowingRecord record : user.getBorrowingHistory()) {
+            for (BorrowController record : user.getBorrowingHistory()) {
                 if (record.isOverdue() && record.getReturnDate() == null) {
                     count++;
                 }
@@ -706,8 +708,7 @@ public class BorrowPanel extends JPanel {
             Component north = ((BorderLayout)panel.getLayout()).getLayoutComponent(BorderLayout.NORTH);
             if (north instanceof JPanel) {
                 JPanel selectionPanel = (JPanel) north;
-                Component east = ((GridBagLayout)selectionPanel.getLayout())
-                    .getLayoutComponent(selectionPanel, 4, 0);
+                Component east = ((GridBagLayout)selectionPanel.getLayout()).getLayoutComponent(selectionPanel, 4, 0);
                 if (east instanceof JPanel) {
                     selectionPanel.remove(east);
                     JPanel newInfoPanel = createInfoPanel();
@@ -753,7 +754,7 @@ public class BorrowPanel extends JPanel {
         for (UserAccount user : libraryManager.getDatabase().getAllUsers()) {
             for (LibraryItem item : user.getCurrentlyBorrowed()) {
                 // Find the borrowing record
-                for (BorrowingRecord record : user.getBorrowingHistory()) {
+                for (BorrowController record : user.getBorrowingHistory()) {
                     if (record.getItem().equals(item) && record.getReturnDate() == null) {
                         String status;
                         long daysLeft = java.time.temporal.ChronoUnit.DAYS.between(now, record.getDueDate());

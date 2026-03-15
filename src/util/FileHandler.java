@@ -1,6 +1,6 @@
 package util;
 
-import model.LibraryDatabase;
+import controller.LibraryDatabase;
 
 import java.io.*;
 import java.nio.file.*;

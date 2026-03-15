@@ -1,7 +1,9 @@
 package gui;
 
+import controller.BorrowController;
 import controller.LibraryManager;
-import model.*;
+import model.UserAccount;
+import model.LibraryItem;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -590,7 +592,7 @@ public class AdminPanel extends JPanel {
             if (user.getBorrowingHistory().isEmpty()) {
                 history.append("No borrowing history available.");
             } else {
-                for (BorrowingRecord record : user.getBorrowingHistory()) {
+                for (BorrowController record : user.getBorrowingHistory()) {
                     history.append("Item: ").append(record.getItem().getTitle()).append("\n");
                     history.append("Type: ").append(record.getItem().getItemType()).append("\n");
                     history.append("Borrowed: ").append(record.getBorrowDate()).append("\n");

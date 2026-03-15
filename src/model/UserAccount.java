@@ -1,6 +1,6 @@
 package model;
 
-import controller.BorrowController
+import controller.BorrowController;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;

@@ -1,8 +1,10 @@
 package controller;
 
+import model.UserAccount;
+import model.LibraryItem;
 import model.*;
-import utils.FileHandler;
-import utils.IDGenerator;
+import util.FileHandler;
+import util.IDGenerator;
 
 import java.time.Year;
 import java.util.*;
@@ -338,7 +340,7 @@ public class LibraryManager {
         if (index >= users.size()) return 0.0;
         
         double userFees = 0.0;
-        for (BorrowingRecord record : users.get(index).getBorrowingHistory()) {
+        for (BorrowController record : users.get(index).getBorrowingHistory()) {
             if (record.isOverdue()) {
                 userFees += record.calculateDaysLate() * record.getItem().getLateFeePerDay();
             }

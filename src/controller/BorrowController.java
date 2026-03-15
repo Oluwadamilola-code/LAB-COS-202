@@ -1,7 +1,7 @@
 package controller;
 
-import model.LibraryItem
-import model.UserAccount
+import model.LibraryItem;
+import model.UserAccount;
 import java.io.Serializable;
 import java.time.LocalDate;
 
@@ -15,7 +15,7 @@ public class BorrowController implements Serializable {
     private LocalDate returnDate;
     private double lateFee;
     
-    public BorrowingRecord(LibraryItem item, UserAccount user) {
+    public BorrowController(LibraryItem item, UserAccount user) {
         this.item = item;
         this.user = user;
         this.borrowDate = LocalDate.now();

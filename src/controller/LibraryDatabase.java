@@ -3,6 +3,9 @@ package controller;
 import java.io.Serializable;
 import java.util.*;
 
+import model.UserAccount;
+import model.LibraryItem;
+
 public class LibraryDatabase implements Serializable {
     private static final long serialVersionUID = 1L;
     

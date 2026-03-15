@@ -1,5 +1,6 @@
 package gui;
 
+import controller.BorrowController;
 import controller.LibraryManager;
 import model.*;
 
@@ -771,7 +772,7 @@ public class MainWindow extends JFrame {
     
     private double calculateUserLateFees(UserAccount user) {
         double total = 0;
-        for (BorrowingRecord record : user.getBorrowingHistory()) {
+        for (BorrowController record : user.getBorrowingHistory()) {
             if (record.isOverdue()) {
                 total += record.calculateDaysLate() * record.getItem().getLateFeePerDay();
             }
