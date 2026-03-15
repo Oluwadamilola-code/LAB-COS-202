@@ -708,7 +708,7 @@ public class BorrowPanel extends JPanel {
             Component north = ((BorderLayout)panel.getLayout()).getLayoutComponent(BorderLayout.NORTH);
             if (north instanceof JPanel) {
                 JPanel selectionPanel = (JPanel) north;
-                Component east = ((GridBagLayout)selectionPanel.getLayout()).getLayoutComponent(selectionPanel, 4, 0);
+                /*Component east = ((GridBagLayout)selectionPanel.getLayout()).getLayoutComponent(selectionPanel, 4, 0);
                 if (east instanceof JPanel) {
                     selectionPanel.remove(east);
                     JPanel newInfoPanel = createInfoPanel();
@@ -723,7 +723,7 @@ public class BorrowPanel extends JPanel {
                     selectionPanel.add(newInfoPanel);
                     selectionPanel.revalidate();
                     selectionPanel.repaint();
-                }
+                }*/
             }
         }
     }
